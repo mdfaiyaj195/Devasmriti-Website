@@ -1,0 +1,149 @@
+{% extends "Basefile_for_login.html" %}
+{% load static %}
+
+{% block title %}
+<title>Add Items - Devasmriti</title>
+{% endblock %}
+
+{% block content %}
+<div class="certificate_main">
+
+  <h1 class="form-title">Add Items to Devasmriti Website</h1>
+
+  <form method="POST" enctype="multipart/form-data" action="{% url 'donation_edit' id=data.id %}">
+    {% csrf_token %}
+
+    <!-- Image Upload -->
+    <div class="form-group image-upload">
+      <label for="image">Upload Image</label>
+      {% if data.image %}
+      <!-- Show the current saved image -->
+      <img id="preview" src="{{ data.image.url }}" alt="Current Image"
+         style="max-width: 130px; border-radius: 10px; display: block; margin-bottom: 10px;">
+      {% else %}
+      <!-- Empty preview if no image yet -->
+       <img id="preview" style="max-width: 130px; border-radius: 10px; display: none; margin-bottom: 10px;">
+       {% endif %}
+       
+       <!-- File input -->
+        <input type="file" id="image" name="image" accept="image/*">
+    </div>
+
+    <!-- Full Name -->
+    <div class="form-group">
+      <label for="name">Full Name (As per Aadhaar)</label>
+      <input type="text" id="name" name="name" value="{{ data.name }}" placeholder="Enter your full name" required>
+    </div>
+
+    <!-- Location -->
+    <div class="form-group">
+      <label for="location">Location</label>
+      <input type="text" id="location" name="location" value="{{ data.location }}" placeholder="Enter your location" required>
+    </div>
+
+    <!-- Date & Time -->
+    <div class="form-group">
+      <label for="date">Date & Time</label>
+      <input type="datetime-local" id="date" name="date"  value="{{ data.date|date:'Y-m-d\\TH:i' }}" required>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="submit-btn">Submit Data</button>
+
+  </form>
+</div>
+
+<style>
+  body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(135deg, #fff9f5, #fdf6f1);
+    margin: 0;
+    padding: 0;
+  }
+
+  .certificate_main {
+    max-width: 100%;
+    margin: 10px auto;
+    background: white;
+    padding: 40px 35px;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    border-top: 6px solid #AD591E;
+  }
+
+  .form-title {
+    color: #AD591E;
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 50px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  input {
+    width: 100%;
+    height: 45px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #dcdcdc;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    background: #fafafa;
+  }
+
+  input:focus {
+    border-color: #AD591E;
+    background: #fff;
+    box-shadow: 0px 0px 5px rgba(173, 89, 30, 0.3);
+  }
+
+  .image-upload input {
+    height: 50px;
+    border-radius: 50px;
+    padding: 8px 12px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    height: 48px;
+    background-color: #AD591E;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .submit-btn:hover {
+    background-color: #8e4517;
+    transform: translateY(-1px);
+  }
+</style>
+<script>
+  // When user selects a new image, show it in the preview <img>
+  document.getElementById("image").addEventListener("change", function (event) {
+    const [file] = event.target.files;
+    if (file) {
+      const preview = document.getElementById("preview");
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block"; // make visible if hidden
+    }
+  });
+</script>
+{% endblock %}

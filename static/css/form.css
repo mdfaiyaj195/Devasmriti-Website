@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    font-family: Arial;
+    box-sizing: border-box;
+} 
+.heading1 {
+    height: 80px;
+    background-color: rgb(180, 218, 233);
+    color: black;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+}
+.navbar2 {
+    margin-top: 0px;
+    margin-left: 0;
+}
+
+#dash_head{
+    margin-top: 200px;
+    margin-left: 400px;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.nav_main2 {
+    width: 1300px;
+    margin-top: 30px;
+    margin-left: 50px;
+}
+.details1 {
+    height:30px;
+    width: 1300px;
+    display: flex;
+    align-items: center;
+}
+
+.space1 {
+    margin-left: 105px;
+}
+.details2 {
+    height:30px;
+    width: 1300px;
+    display: flex;
+    align-items: center;
+    margin-left: 111px;
+    margin-top: 45px;
+}
+.space2 {
+    margin-left: 340px;
+    
+}
+
+.space3 {
+    margin-left: 225px;
+}
+.space4 {
+    margin-left: 210px;
+}
+.space5 {
+    margin-left: 230px;
+}
+.space6 {
+    margin-left: 250px;
+}
+.space7 {
+    margin-left: 240px;
+}
+
+#submit {
+    height: 50px;
+    width: 850px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.add_product {
+    height: 425px;
+    width: 915px;
+    background-color: rgb(180, 218, 233);
+    margin-left: 90px;
+}

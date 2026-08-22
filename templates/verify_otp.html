@@ -1,0 +1,75 @@
+{% extends "Base_file.html" %}
+{% load static%}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block extra_css %}
+   <style>
+    .otp_input_group {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  background: #fafafa;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.otp_input_group:focus-within {
+  border-color: #A1320B;
+  box-shadow: 0px 0px 6px rgba(161, 50, 11, 0.4);
+}
+
+.otp_input_group input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  letter-spacing: 6px; /* adds spacing between digits */
+  text-align: center;
+}
+{% endblock %}
+   </style>
+</head>
+{% block content %}
+<body>
+    <div class="form-popup" id="otpForm">
+  <div class="login_form_half">
+    
+    <!-- Left side: OTP form -->
+    <form action="{% url 'verify_otp' %}" method="POST" class="form-container">
+      {% csrf_token %}
+      <img src="{% static 'image/nav_logo.svg' %}" alt="Logo" class="form-logo"/>
+      <h1 class="login-title">Verify OTP</h1>
+
+      <label class="otp-label">Enter OTP</label>
+      <div class="otp_input_group">
+        <input type="number" name="otp" maxlength="6" placeholder="Enter 6-digit OTP" required>
+      </div>
+
+      <button type="submit" class="btn">Verify</button>
+      <button type="button" class="btn cancel" onclick="closeOtpForm()">Close</button>
+    </form>
+
+    <!-- Right side: image -->
+    <div class="login_form_image">
+      <img src="{% static 'image/otp_image.svg' %}" alt="OTP Image"/>
+    </div>
+  </div>
+</div>
+{% block extra_js %}
+<script>
+function openOtpForm() {
+  document.getElementById("otpForm").style.display = "block";
+}
+function closeOtpForm() {
+  document.getElementById("otpForm").style.display = "none";
+}
+</script>
+{% endblock %}
+</body>
+{% endblock %}
+</html>

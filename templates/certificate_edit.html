@@ -1,0 +1,153 @@
+{% extends "Profile.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% block title %}<title>80G Tax Benefit - Daan</title>{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/Add_item.css' %}">
+</head>
+
+{% block content %}
+<body>
+  <h2>Edit Certificate</h2>
+<form method="post">
+  {% csrf_token %}
+  <label>Name</label>
+  <input type="text" name="certificate_name" value="{{ certificate.certificate_name }}"><br>
+
+  <label>Email</label>
+  <input type="email" name="certificate_email" value="{{ certificate.certificate_email }}"><br>
+
+  <label>PAN</label>
+  <input type="text" name="certificate_pan" value="{{ certificate.certificate_pan }}"><br>
+
+  <label>Address</label>
+  <textarea name="certificate_address">{{ certificate.certificate_address }}</textarea><br>
+
+  <label>Cause</label>
+  <textarea name="certificate_cause">{{ certificate.certificate_cause }}</textarea><br>
+
+  <button type="submit">Update</button>
+</form>
+
+
+      <div class="trust-seal">
+        {% comment %} <img src="{% static 'image/trust_icon.png' %}" alt="Trust Seal"> {% endcomment %}
+        <p>100% Secure • Verified NGO • Eligible under 80G</p>
+      </div>
+
+    </div>
+  </form>
+    {% block extra_css %}
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .certificate_main {
+      max-width: 100%;
+      margin: 10px auto;
+      background: white;
+      padding: 40px 35px;
+      border-radius: 18px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+      border-top: 6px solid #AD591E;
+    }
+
+    .certificate_main h2 {
+      color: #AD591E;
+      font-weight: 700;
+      font-size: 26px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .certificate_main p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      height: 45px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #dcdcdc;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease-in-out;
+      background: #fafafa;
+    }
+
+    input:focus {
+      border-color: #AD591E;
+      background: #fff;
+      box-shadow: 0px 0px 5px rgba(173, 89, 30, 0.3);
+    }
+
+    .donation-info {
+      background: #fff5ef;
+      border-left: 4px solid #AD591E;
+      padding: 15px 18px;
+      margin-bottom: 25px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    button {
+      width: 100%;
+      height: 48px;
+      background-color: #AD591E;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      background-color: #8e4517;
+      transform: translateY(-1px);
+    }
+
+    .trust-seal {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+
+    .trust-seal img {
+      width: 45px;
+      margin-bottom: 8px;
+    }
+  </style>
+  {% endblock %}
+</body>
+{% endblock %}
+</html>

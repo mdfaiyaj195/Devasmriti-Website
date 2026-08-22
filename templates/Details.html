@@ -1,0 +1,166 @@
+{% extends "Profile.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/vyapar.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+{% block content %}
+<body>
+  
+  <form method="post" action="{% url 'Details' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="profile-pic-section">
+      {% if Data.profile_image %}
+        <img style="height:100px; width:110px; border-radius:50%;" src="{{ Data.profile_image.url }}" alt="Profile Image">
+      {% else %}
+        <img style="height:100px; width:110px; border-radius:50%;" src="{% static 'image/Faiyaj.jpg' %}" alt="Default Image">
+      {% endif %}
+      <input 
+        type="file" 
+        class="profile-pic" 
+        name="profile_image" 
+        id="profileImageInput" 
+        style="display: none;" 
+        accept="image/*"
+        onchange="this.form.submit()"
+      >
+      <button 
+        style="border:none; margin-left:100px; margin-top:60px; font-size:1.5rem; height:40px; border-radius:40%;"
+        type="button" 
+        onclick="document.getElementById('profileImageInput').click();"
+      >
+        <i class="fa-solid fa-pencil"></i>
+      </button>
+      <strong>Profile</strong>
+    </div>
+  </form>
+
+  
+  <form method="post" action="{% url 'Details' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="main-content">
+      <div class="profile-header">
+        <h2>PROFILE SETTING</h2>
+      </div>
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter full name" name="profile_name" value="{{ Data.profile_name|default_if_none:'none' }}">
+        </div>
+        <div style="flex:1;">
+          <label>Email</label>
+          <input type="email" placeholder="Enter email" name="profile_email" value="{{ Data.profile_email|default_if_none:'' }}">
+        </div>
+      </div>
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Phone Number</label>
+          <div class="phone-group">
+            <input type="text" value="+91" readonly>
+            <input type="text" name="profile_phone" value="{{ Data.profile_phone|default_if_none:'9122087177' }}">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Gotra</label>
+          <input type="text" placeholder="Enter gotra" name="profile_gotra" value="{{ Data.profile_gotra|default_if_none:'none' }}">
+        </div>
+      </div>
+      <button type="submit" style="height:40px; width:150px; background-color:#AD591e; color:white; border-radius:10px;">Save Data</button>
+    </div>
+  </form>
+</body>
+{% endblock %}
+</html>
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "Profile_details.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/vyapar.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+{% block content %}
+<body>
+  <form method="post" action="{% url 'Details' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="profile-pic-section">
+      <input 
+        type="file" 
+        class="profile-pic" 
+        name="profile_image" 
+        id="profileImageInput" 
+        style="display: none;" 
+        accept="image/*"
+        onchange="this.form.submit()"
+      >
+      <button 
+        style="border:none; margin-left:100px; margin-top:60px; font-size:1.5rem; height:40px; border-radius:40%;"
+        type="button" 
+        onclick="document.getElementById('profileImageInput').click();"
+      >
+        <i class="fa-solid fa-pencil"></i>
+      </button>
+      <strong>Profile</strong>
+    </div>
+  </form>
+
+  <form method="post" action="{% url 'Details' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="main-content">
+      <div class="profile-header">
+        <h2>PROFILE SETTING</h2>
+      </div>
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter full name" name="profile_name" value="{{ Data.profile_name|default_if_none:'none' }}">
+        </div>
+        <div style="flex:1;">
+          <label>Email</label>
+          <input type="email" placeholder="Enter email" name="profile_email" value="{{ Data.profile_email|default_if_none:'' }}">
+        </div>
+      </div>
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Phone Number</label>
+          <div class="phone-group">
+            <input type="text" value="+91" readonly>
+            <input type="number" value="9122087177">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Gotra</label>
+          <input type="text" placeholder="Enter gotra" name="profile_gotra" value="{{ Data.profile_gotra|default_if_none:'none' }}">
+        </div>
+      </div>
+      <button type="submit" style="height:40px; width:150px; background-color:#AD591e; color:white; border-radius:10px;">Save Data</button>
+    </div>
+  </form>
+</body>
+{% endblock %}
+</html> {% endcomment %}

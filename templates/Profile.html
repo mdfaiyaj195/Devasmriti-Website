@@ -1,0 +1,171 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="{% static 'css/vyapar.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+  <link rel="stylesheet" href="{% static 'css/Add_item.css' %}">
+  <style>
+    .messages {
+  margin: 10px 0;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Success = green */
+.alert-success { background: #d4edda; color: #155724; }
+
+/* Error = red */
+.alert-error { background: #f8d7da; color: #721c24; }
+
+/* Warning = yellow */
+.alert-warning { background: #fff3cd; color: #856404; }
+
+/* Info = blue */
+.alert-info { background: #d1ecf1; color: #0c5460; }
+
+
+.alert {
+  position: relative;
+  padding: 12px 40px 12px 16px; /* extra right padding for close icon */
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-btn:hover {
+  color: #555;
+}
+
+  </style>
+</head>
+<body>
+  <div style="width:100%; margin-button:10px; ">
+    <!-- Header Section -->
+    <header>
+  <div style="width:100%; margin-button:10px; ">
+  <!-- Header Section -->
+    <header >
+
+		<div class="navbar">
+			<img src="{% static 'image/new_logo.png' %}" style="margin-left:10px; height: 80px; width: 200px;" alt="Logo" />
+			<ul>
+				<li><a href="{% url 'index_login' %}">Home</a></li>
+				<li><a href="{% url 'about_login' %}">About Us</a></li>
+				<li><a href="{% url 'compaigns_login' %}">Compaigns</a></li>
+				<li><a href="{% url 'contact_login' %}">Contact Us</a></li>
+			</ul>
+            {% if profile_image %}
+          <a href="{% url 'Details' %}" class="login_pic"><img src="{{ profile_image }}" alt="Profile Image" style="width: 60px; height:65px; border-radius:50%; object-fit:cover;">
+          </a>
+          {% else %}
+          <a href="{% url 'Details' %}" class="login_pic">
+            <i class="fa-solid fa-user-tie" style="font-size:2.5rem"></i>
+          </a>
+          {% endif %}
+		</div>
+</header>
+<!-- for messages show-->
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">
+        <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="profile_main">
+  <div class="profile_half">
+    <div class="sidebar">
+        <div class="total_all">
+            <div class="card">
+            <b>₹{{ overall_total }}</b>
+            <p>Total Amount Donated</p>
+        </div>
+        <div class="card">
+            {% if total_donation_amount %}
+            <b>{{ total_donation_amount }}</b>
+            {% else %}
+            <h3>0</h3>
+            {% endif %}
+            <p>Total Causes Supported</p>
+        </div>
+  </div>
+  <div class="profile_link">
+    <a href="{% url 'Details' %}" style="text-decoration:none; background-color: #a1320b;"><p class="profile_text">Profile Overview</p></a>
+    {% comment %} <a href="#" style="text-decoration:none;"><p class="profile_text">My Donations</p></a> {% endcomment %}
+    <a href="{% url 'Certificate_form' %}" style="text-decoration:none;"><p class="profile_text">80G Certificate</p></a>
+    <a href="{% url 'logout' %}" style="text-decoration:none;"><p class="profile_text">Logout</p></a>
+  </div>
+</div>
+</div>
+
+ <div class="profile_half2">
+  {% block content%}
+  {% endblock %}
+ </div>
+
+</div>
+
+<div class="footer_main">
+  <div class="footer_main1">
+    <div class="footer1">
+      <img src="{% static "image/nav_logo.svg" %}">
+      <p>Every offering you make here carries your faith and reaches where it’s truly needed.</p>
+    </div>
+    <div class="footer2">
+      <h2>Information</h2>
+      <a href="#" style="text-decoration:none; color:black;"><p>About Us</p></a>
+      <a href="#" style="text-decoration:none; color:black;"><p>Contact Us</p></a>
+      <a href="#" style="text-decoration:none; color:black;"><p>Compaigns Us</p></a>
+      <a href="#" style="text-decoration:none; color:black;"><p>FAQ</p></a>
+    </div>
+    <div class="footer3">
+      <h2>Contact Us</h2>
+      <p><i class="fa-solid fa-envelope"></i> support@devasmriti.com</p>
+      <p><i class="fa-solid fa-phone"></i> +91 9697972999</p>
+      <p><i class="fa-solid fa-location-dot"></i> 91 Springboard Business Hub Pvt Ltd, LVS Arcade, Plot No. 71, Jubilee Enclave, Hitec City, Madhapur,Serilingampally, Hyderabad, Telangana, India – 500081</p>
+    </div>
+    <div class="footer4">
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin"></i></i></a>
+      <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+    </div>
+  </div>
+</div>
+<div class="footer_main2">
+    <p style="margin-left:50px;"> © 2025 Devasmriti. All rights reserved.</p>
+    <p style="margin-left:200px;">Refund / Cancellation </p> <p>Terms & Conditions</p> <p>privacy policy</p>
+    <p></p>
+  </div>
+</div>
+
+</body>
+</html>

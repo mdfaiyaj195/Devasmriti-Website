@@ -1,0 +1,220 @@
+{% extends "Basefile_for_login.html" %}
+{% load static %}
+
+{% block title %}
+<title>Items List - Devasmriti</title>
+{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<header style="background: width: 100%; linear-gradient(90deg, #AD591E, #cf7035); color: white; border-radius: 0 0 8px 8px;" class="main-header">
+  <div class="logo">
+    <img src="{% static 'image/new_logo.png' %}" style="height: 50px; width: 200px;" alt="Logo">
+    <span>Welcome to Devasmriti</span>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="{% url 'Add_item' %}" class="add-btn">Add Item</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Items -->
+<div class="campaign-container1">
+  <div class="campaign-scroll1" id="campaignScroll">
+    {% for value in items %}
+    <div class="campaign-card-admin">
+      {% if value.image %}
+        <img src="{{ value.image.url }}" alt="{{ value.name }}">
+      {% else %}
+        <img src="{% static 'image/image_slide2.webp' %}" alt="Feed Sadhus">
+      {% endif %}
+      <div class="item-info-admin">
+        <p>{{ value.name }}</p>
+      </div>
+      <div class="donate_all">
+        <div class="donate_location1">
+          <p><i class="fa-solid fa-location-dot" style="margin-left:10px;"></i></p> 
+          <p style="margin-left:10px;">{{ value.location }}</p>
+        </div>
+        <div class="donate_date1">
+          <p><i class="fa-solid fa-calendar" style="margin-left:10px;"></i></p> 
+          <p style="margin-left:10px;">{{ value.date|date:"jS M, Y - l" }}</p>
+        </div>
+        <div class="donate_shere1">
+          <a href="{% url 'donation_delete' value.id %}" class="shere1">
+            <p>Delete</p><i class="fa-solid fa-trash" style="margin-left:10px"></i></i>
+          </a>
+          <a href="{% url 'donation_edit' value.id %}" class="donate1">
+            <p>Edit</p><i class="fa-solid fa-arrow-right" style="margin-left:10px"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Styles (matches the -admin classes used above) -->
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/Compaigns.css' %}">
+<style>
+    .items-container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .page-title {
+    text-align: center;
+    font-size: 28px;
+    color: #AD591E;
+    margin-bottom: 30px;
+  }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .item-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+
+  .item-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .item-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .item-info {
+    padding: 15px;
+  }
+
+  .item-info h2 {
+    font-size: 18px;
+    color: #333;
+    margin: 0 0 8px;
+  }
+
+  .item-info p {
+    font-size: 14px;
+    margin: 4px 0;
+    color: #555;
+  }
+
+  .no-data {
+    text-align: center;
+    font-size: 16px;
+    color: #666;
+  }
+
+  /* header */
+  .main-header {
+    width: 100%;
+    background: linear-gradient(90deg, #AD591E, #cf7035);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .main-header .logo { display:flex; align-items:center; gap:10px; font-weight:700; }
+  .main-header .logo img { height:36px; }
+  .main-header nav ul { display:flex; gap:14px; margin:0; padding:0; list-style:none; align-items:center; }
+  .main-header nav a { color:white; text-decoration:none; padding:8px 10px; border-radius:6px; font-weight:600; }
+  .add-btn { background:#fff; color:#AD591E !important; font-weight:700; padding:7px 12px; border-radius:8px; }
+
+  /* items grid */
+  .items-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    max-width: 1100px;
+    margin: 26px auto;
+    padding: 0 16px;
+  }
+
+  /* card */
+  .item-card-admin {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease;
+  }
+  .item-card-admin:hover { transform: translateY(-6px); }
+
+  /* image */
+  .item-img-admin {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* info */
+  .item-info-admin {
+    padding: 5px 8px;
+  }
+  .item-name-admin { margin: 0 0 6px; color: #AD591E; font-size: 18px; }
+  .item-location-admin, .item-date-admin { margin: 2px 0; color:#444; font-size:14px; }
+
+  /* actions: placed immediately under info, compact */
+  .item-action-admin {
+    display: flex;
+    align-items: center;
+  }
+  .item-action-admin .btn {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .edit-btn { background:#007bff; color:#fff; }
+  .edit-btn:hover { background:#0056b3; }
+  .share-btn { background:#28a745; color:#fff; }
+  .share-btn:hover { background:#1e7e34; }
+
+  /* small screens */
+  @media (max-width: 520px) {
+    .item-img-admin { height:150px; }
+    .items-admin { gap:12px; grid-template-columns: 1fr; padding: 0 10px; }
+  }
+</style>
+{% endblock %}
+
+<!-- JS (share) -->
+{% block scripts %}
+<script>
+  function shareItem(name, location, date, imageUrl) {
+    const data = `${name}\n Location: ${location}\n Date: ${date}`;
+    if (navigator.share) {
+      navigator.share({ title: name, data: data, url: imageUrl })
+      .catch(err => console.log("Share failed:", err));
+    }
+    else {
+      const fallback = `${data}\n ${imageUrl ||  ''}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fallback).then(() => alert('Details copied to clipboard.'));
+      } else {
+        alert(' sharing not supported - details: \n' + fallback);
+      }
+    }
+  }
+</script>
+{% endblock %}
+{% endblock %}

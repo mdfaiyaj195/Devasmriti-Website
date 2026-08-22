@@ -1,0 +1,99 @@
+
+{% extends "index.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Testimonial Slider</title>
+  <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+</head>
+{% block content %}
+<body>
+  <section class="testimonial-section">
+    <h2>What Our Customers Say</h2>
+    <div class="slider-container">
+      <button class="nav prev">&#8592;</button>
+      <div class="slider" id="slider">
+        <div class="slide">
+          <p>Long time I wanted to give Gau Dhaan... Thank you Devasmriti.</p>
+          <strong>Sudha</strong><br><span>Teacher</span>
+        </div>
+        <div class="slide">
+          <p>I don’t know English much... bless you</p>
+          <strong>Venu Gopal</strong><br><span>Hardware Shop</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+      </div>
+      <button class="nav next">&#8594;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const slider = document.getElementById("slider");
+      const dotsContainer = document.getElementById("dots");
+      const slides = document.querySelectorAll(".slide");
+      let currentIndex = 0;
+
+      function updateSlider() {
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateDots();
+      }
+
+      function updateDots() {
+        dotsContainer.innerHTML = "";
+        slides.forEach((_, index) => {
+          const dot = document.createElement("span");
+          dot.classList.add("dot");
+          if (index === currentIndex) dot.classList.add("active");
+          dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateSlider();
+          });
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      document.querySelector(".prev").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlider();
+      });
+
+      document.querySelector(".next").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlider();
+      });
+
+      updateSlider();
+    });
+  </script>
+</body>
+</html>
+{% endblock %}
+
+
+
+
+{% comment %} {% for value in items %}
+     <div class="campaign-card">
+      <img src="{% static 'image/'%}{{value.image}}" alt="Radha Temple">
+      <h3>{{value.name}} </h3>
+      <div class="donate_all">
+        <div class="donate_location"><p> <i class="fa-solid fa-location-dot" style="margin-left:10px;"></i> </p> 
+        <p style="margin-left:10px;" >Hyderabad</p></div>
+          <div class="donate_date"><p> <i class="fa-solid fa-calendar" style="margin-left:10px;"></i> </p> 
+        <p style="margin-left:10px;" >1st Aug, 2025 - Friday</p></div>
+        <div class="donate_shere">
+            <a href="#" class="shere">
+              <p>Shere</p> <i class="fa-solid fa-share-nodes" style="margin-left:10px"></i>
+            </a>
+          <a href="#" class="donate">
+              <p>Donate</p><i class="fa-solid fa-arrow-right" style="margin-left:10px"></i>
+            </a>
+        </div>
+        {% endfor %} {% endcomment %}

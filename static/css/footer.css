@@ -1,0 +1,242 @@
+body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fff;
+    }
+    .testimonial-section {
+      background: linear-gradient(to bottom, #3a1f0f, #5e371c);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .testimonial-section h2 {
+      font-size: 28px;
+      color: #f5b021;
+      margin-bottom: 30px;
+    }
+    .slider-container {
+      position: relative;
+      max-width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .slider {
+      display: flex;
+      transition: transform 0.4s ease-in-out;
+    }
+    .slide {
+      max-width: 350px;
+      box-sizing: border-box;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      margin: 0 10px;
+    }
+    .slide p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .slide strong {
+      display: block;
+      color: #ffc107;
+      margin-top: 10px;
+      font-size: 18px;
+    }
+    .slide span {
+      font-size: 14px;
+      color: #ccc;
+    }
+    .nav {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      background: #f5b021;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 20px;
+      border-radius: 45%;
+      z-index: 1;
+    }
+    .prev {
+      left: 10px;
+    }
+    .next {
+      right: 10px;
+    }
+    .dots {
+      margin-top: 20px;
+    }
+    .dot {
+      height: 12px;
+      width: 12px;
+      margin: 0 5px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+    .dot.active {
+      background-color: #f5b021;
+    }
+
+    /* this code is footer2 */
+
+    .faq-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 15px;
+}
+.faq-container h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #5a2a00;
+}
+.faq-item {
+  background-color: #fff5e5;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+.faq-item:hover {
+  background-color: #ffe9cc;
+}
+.faq-question {
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-answer {
+  display: none;
+  padding-top: 10px;
+  font-size: 0.95rem;
+  color: #444;
+}
+.faq-item.open .faq-answer {
+  display: block;
+}
+.plus-icon {
+  font-size: 24px;
+}
+
+.puja {
+  width: 100%;
+  min-width: 80%;
+  display: flex;
+  background-color: #3a1f0f;
+}
+
+.puja_half {
+  color: white;
+  height: 100%;
+  width: 50%;
+  min-width: 40%;
+}
+#puja_donate {
+  height: 43px;
+  width: 130px;
+  min-width: 30px;
+  color: #93512A;
+  background-color: #F0E5C5;
+  font-size: 1rem;
+  border-radius: 10px;
+  margin-top: 30px;
+  margin-left: 80px;
+}
+
+.puja_half h1 {
+  padding-left: 80px;
+  padding-top: 60px;
+}
+.puja_half p {
+  padding-left: 80px;
+  padding-top: 20px;
+}
+.puja_half2 {
+  height: 100%;
+  width: 50%;
+  min-width: 40%;
+}
+
+/* footer main */
+.footer_main {
+  font-size: 1rem;
+  max-width: 100%;
+  min-width: 80%;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #FFFFFF;
+}
+
+.footer_main1 {
+  width: 85%;
+  min-width: 80%;
+  display: flex;
+  justify-content: center;
+}
+
+.footer1 {
+  height: 100%;
+  width: 25%;
+  margin-left: 30px;
+  font-size: 1rem;
+}
+
+.footer2 {
+  height: 100%;
+  width: 15%;
+  margin-left: 30px;
+}
+.footer2 h2 {
+  padding-top: 25px;
+  padding-left: 20px;
+}
+.footer2 p {
+  padding-top: 8px;
+  padding-left: 20px;
+  font-size: 1rem;
+}
+.footer3 {
+  height: 100%;
+  width: 33%;
+  margin-left: 30px;
+}
+.footer3 h2 {
+  padding-top: 25px;
+  padding-left: 50px;
+}
+.footer3 p {
+  padding-top: 8px;
+  padding-left: 50px;
+  font-size: 1rem;
+}
+.footer4 {
+  height: 100%;
+  width: 25%;
+  margin-left: 30px;
+  display: flex;
+} 
+.footer4 i {
+  margin-left: 20px;
+  font-size: 1.5rem;
+  margin-top: 35px;
+}
+
+.footer_main2 {
+  height: 15px;;
+  margin-top:5px;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #bdf5e9;
+}

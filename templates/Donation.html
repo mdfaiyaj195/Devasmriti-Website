@@ -1,0 +1,258 @@
+{% extends "Base_file.html" %}
+{% load static %}
+
+{% block content %}
+{% comment %} <div class="slideshow-container">
+  <div class="mySlides fade">
+    <img src="{% static 'image/gd.svg' %}" style="width:100%">
+  </div>
+  <div class="mySlides fade">
+    <img src="{% static 'image/tc.svg' %}" style="width:100%">
+  </div>
+  <div class="mySlides fade">
+    <img src="{% static 'image/gd.svg' %}" style="width:100%">
+  </div>
+  <div class="mySlides fade">
+    <img src="{% static 'image/tc.svg' %}" style="width:100%">
+  </div>
+</div>
+
+<br>
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span> 
+  <span class="dot" onclick="currentSlide(2)"></span> 
+  <span class="dot" onclick="currentSlide(3)"></span> 
+</div>  {% endcomment %}
+
+<!-- donation form (moved higher) -->
+  {% for value in items %}
+  <form method="post" action="{% url 'process_donation' value.id %}">
+  {% csrf_token %}
+  <div class="container">
+    <div class="tags">
+      <span class="tag">Tax Benefit</span>
+      <span class="tag">Verified</span>
+      <span class="share-button">⇪</span>
+    </div>
+
+    <!-- Show campaign info -->
+    <div class="clear-fix" style="display: flex; gap: 20px; margin-bottom: 20px;">
+      <div>
+        <div class="header">{{ value.name }}</div>
+        <div class="location">{{ value.location }}</div>
+
+        <!-- 👇 description -->
+        <div class="description" style="margin:10px 0; color:#555; font-size:0.95rem;">
+          <label for="description" style="font-weight:600; margin-bottom:6px; display:block;">Description</label>
+          <input type="text" name="description" value=" Write the description" style="width:100%; height: 50px; border:none; background:#f9f3ef; padding:8px; border-radius:6px;">
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <p>0.1% of 100% funds raised</p>
+      </div>
+
+      <!-- Image -->
+      <div class="image-wrapper">
+        {% if value.image %}
+          <img src="{{ value.image.url }}" alt="{{ value.name }}" 
+               style="width:200px; height: 150px; object-fit: cover; border-radius:8px;">
+        {% else %}
+          <img src="{% static 'image/image_slide2.webp' %}" alt="Default Image" 
+               style="width:200px; height: 150px; object-fit: cover; border-radius:8px;">
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Donation options -->
+    <div class="amount-options">
+      <div class="amount-button" onclick="selectAmount(616)">₹616</div>
+      <div class="amount-button selected" onclick="selectAmount(1216)">
+        ₹1216<br><small>Most Donated</small>
+      </div>
+      <div class="amount-button" onclick="selectAmount(2116)">₹2116</div>
+      <div class="amount-button" onclick="selectAmount(5116)">₹5116</div>
+    </div>
+
+    <div class="input-wrapper">
+      <label for="amount">Input Amount</label>
+      <input type="number" id="amount" value="1216" name="amount" required>
+    </div>
+
+    <button type="submit" class="donate-button">Donate Now →</button>
+  </div>
+</form>
+{% endfor %}
+
+
+<!-- end form -->
+
+<!-- campaign list below -->
+<div class="campaign-container">
+  <div class="campaign-scroll" id="campaignScroll">
+    {% for value in items_list %}
+    <div class="campaign-card">
+      {% if value.image %}
+        <img src="{{ value.image.url }}" alt="{{ value.name }}">
+      {% else %}
+        <img src="{% static 'image/image_slide2.webp' %}" alt="Feed Sadhus">
+      {% endif %}
+
+      <div class="item-info-index">
+        <p>{{ value.name }}</p>
+      </div>
+      <div class="donate_all">
+        <div class="donate_location">
+          <p><i class="fa-solid fa-location-dot"></i></p> 
+          <p>{{ value.location }}</p>
+        </div>
+        <div class="donate_date">
+          <p><i class="fa-solid fa-calendar"></i></p> 
+          <p>{{ value.date|date:"jS M, Y - l" }}</p>
+        </div>
+        <div class="donate_shere">
+          <a href="javascript:void(0)" 
+             onclick="shareItem('{{ value.name }}', '{{ value.location }}', '{{ value.date|date:"jS M, Y - l" }}', '{% if value.image %}{{ value.image.url }}{% else %}{% static 'image/image_slide2.webp' %}{% endif %}')"
+             class="shere1">
+            <p>Share</p> <i class="fa-solid fa-share-nodes"></i>
+          </a>
+          <a href="{% url 'Donate' value.id %}" class="donate">
+            <p>Donate</p><i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="scroll-buttons">
+    <button onclick="scrollLeft()">&#8592;</button>
+    <button onclick="scrollRight()">&#8594;</button>
+  </div>
+</div>
+{% block extra_css %}
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f3ef;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      background: #fff;
+      border: 2px solid #f3b166;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 800px;
+      margin: 60px auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .location {
+      color: #cc6600;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      background-color: #fbe9e1;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 10px;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-fill {
+      width: 0.1%;
+      background-color: #e76024;
+      height: 100%;
+    }
+
+    .tags {
+      margin-bottom: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #6bbf59;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      margin-right: 10px;
+    }
+
+    .share-button {
+      float: right;
+      background-color: #8b4b20;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 50%;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .amount-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .amount-button {
+      border: 2px solid #e76024;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .selected {
+      background-color: #e76024;
+      color: white;
+    }
+
+    .input-wrapper {
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      border: 2px solid #e76024;
+      border-radius: 6px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .donate-button {
+      background-color: #8b4b20;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
+  </style>
+  {% endblock %}
+{% block extra_js %}
+  <script>
+    function selectAmount(val) {
+      document.getElementById("amount").value = val;
+      const buttons = document.querySelectorAll(".amount-button");
+      buttons.forEach(btn => btn.classList.remove("selected"));
+      event.target.closest(".amount-button").classList.add("selected");
+    }
+  </script>
+  <script src="{% static 'javascript/index.js' %}"></script>
+
+{% endblock %}
+{% endblock %}

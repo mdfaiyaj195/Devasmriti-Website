@@ -1,0 +1,184 @@
+{% extends "Base_file.html" %}
+{% load static%}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Welcome to Devasmriti</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+  <link rel="stylesheet" href="{% static 'css/about.css' %}">
+   
+</head>
+{% block content %}
+<body>
+<main>
+  <div class="about_container">
+    <div class="about_half1">
+      <div class="about_half1_text">
+        <h1 style="color:#A1320B; padding-left:85px; padding-top:35px;">Some build temples with bricks.<br> Others with bhakti. We do it with both.</h1>
+        <p class="about_half1_all"><span style="font-size:1.2rem;">Our Journey:</span>
+          When Bhakti Searched for a Way A few years ago, we received a call from a young man in Hyderabad. “There’s an old temple in my native village that’s falling apart. I want to help restore it... but I don’t know where to begin, or who to trust.” His voice had both helplessness and devotion. That call stayed with us. Not because it was unique — but because we had heard versions of the same story again and again.
+        </p>
+        <p class="about_half1_all">A grandmother wanting to feed cows in a Gaushala.</p>
+        <p class="about_half1_boldp">A woman in Coimbatore wanting to donate for annadan.</p>
+        <p class="about_half1_boldp">A family abroad longing to support a Patashala back home.</p>
+        <p class="about_half1_all">Each of them had the heart to give, but no clear way to do it. That’s when we felt the need for something simple, sacred, and trustworthy. A way for devotees to support dharmic causes — with confidence and peace of mind</p>
+        <p class="about_half1_all">That’s how <b>Devasmriti (Daan)</b> came to life.</p>
+      </div>
+      <div class="about_half1_image">
+        <img src="{% static "image/about.svg"%}" alt="about_half1_image" style="height:600px; width:500px;">
+      </div>
+    </div>
+    <div class="about_half2">
+      <p class="about_half1_all"><span style="font-size:1.2rem; font-weight:550;">Devasmriti:</span> is the first-of-its-kind spiritual crowdfunding platform in India, started in October 2023 with a simple intention - to help devotees support dharmic causes they believe in. Whether it’s a temple that needs renovation, a Gaushala feeding hundreds of cows, a Patashala preserving Vedic knowledge, or annadan for pilgrims - every campaign on Devasmriti is rooted in faith and service. Many people want to contribute to such causes but don’t always know where to give or if their support will really reach. That’s why we built Devasmriti - to make spiritual giving trustworthy, transparent, and meaningful. Since then Thousands of devotees from India and across the world have already become a part of this journey. And for each of them, a donation is not just a transaction - it is a prayer, an offering, and a step towards preserving the spiritual soul of Bharat.</p>
+      <p class="about_half1_all"><span style="font-size:1.2rem; font-weight:550;">Promise:</span>is the Our At Devasmriti, we believe seva is not just about giving, it’s about trust, respect, and faith. We promise to keep every cause transparent and every donation secure. Your support reaches directly to those who need it, with honesty and devotion at the heart of everything we do. Preserving Bharat’s spiritual heritage is a sacred responsibility we share together. Till now, we have supported over 20 causes, and more than 50,000 people have joined us in this journey.</p>
+      <p class="about_half1_all"><span style="font-size:1.2rem; font-weight:550;">Join Us:</span>is the Our At Be a part of something bigger. Support causes close to your heart, share with your community, or start your own campaign. Every step you take helps keep Bharat’s spiritual traditions alive and thriving.</p>
+    </div>
+    <a href="#" id="about_half1_donate" style="text-decoration: none;">
+      <p>Donate Now</p>
+    </a>
+  </div>
+</main>
+
+{% comment %} this is code footer scroll {% endcomment %}
+
+<section class="testimonial-section">
+    <h2>What Our Customers Say</h2>
+    <div class="slider-container">
+      <button class="nav prev">&#8592;</button>
+      <div class="slider" id="slider">
+        <div class="slide">
+          <p>Long time I wanted to give Gau Dhaan... Thank you Devasmriti.</p>
+          <strong>Sudha</strong><br><span>Teacher</span>
+        </div>
+        <div class="slide">
+          <p>I don’t know English much... bless you</p>
+          <strong>Venu Gopal</strong><br><span>Hardware Shop</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+      <button class="nav next">&#8594;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  {% comment %} 2nd foter div scroll {% endcomment %}
+
+  <div class="faq-container">
+  <h2>Frequently asked questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      What is Devasmriti?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Devasmriti is a platform where you can give daanam (donation) for spiritual causes like temple construction, Veda Patashalas, Gau Seva, and Annadanam.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      How do I know the causes are genuine?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      All campaigns on Devasmriti are verified. We work only with trusted temples and organisations doing real dharmic work.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Will I receive updates or photos after donating?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Yes. You’ll receive WhatsApp or email updates with photos, or videos, depending on the campaign. You will always know how your offering is used.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Why should I trust Devasmriti?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Devasmriti has enabled thousands of devotees to support spiritual causes across Bharat. Our campaigns are transparent, our updates are real, and our intent is sacred - to uphold Dharma with your support.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Are donations made on Devasmriti tax exempted?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Yes, donations on Devasmriti are eligible for 80G tax exemption. To download your 80G certificate, go to the Profile section, click on ‘80G Certificate’, and download it directly from there.
+    </div>
+  </div>
+</div>
+{% block extra_js %}
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const slider = document.getElementById("slider");
+      const dotsContainer = document.getElementById("dots");
+      const slides = document.querySelectorAll(".slide");
+      let currentIndex = 0;
+
+      function updateSlider() {
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateDots();
+      }
+
+      function updateDots() {
+        dotsContainer.innerHTML = "";
+        slides.forEach((_, index) => {
+          const dot = document.createElement("span");
+          dot.classList.add("dot");
+          if (index === currentIndex) dot.classList.add("active");
+          dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateSlider();
+          });
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      document.querySelector(".prev").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlider();
+      });
+
+      document.querySelector(".next").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlider();
+      });
+
+      updateSlider();
+    });
+  </script>
+
+<script src="{% static 'javascript/index.js' %}"></script>
+{% endblock %}
+</body>
+{% endblock %}
+</html>
+
+{% comment %} <button type="submit" ><input type="file" class="profile-pic" name="profile_image"></button> {% endcomment %}

@@ -1,0 +1,122 @@
+{% extends "Base_file.html" %}
+{% load static%}
+<!DOCTYPE html>
+<html>
+  
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title> Welcome to Devasmriti</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+  <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+</head>
+{% block content %}
+<body>
+<div class="form-popup" id="myForm">
+  <div class="login_form_half">
+    <form action="{% url 'send_otp' %}" method="POST" class="form-container">
+     {% csrf_token %}
+        <img src="{% static 'image/nav_logo.svg' %}" alt="Logo" />
+        <h1 style="padding-left:40px; padding-top:25px;">Login</h1>
+
+        <p style="padding-left:35px; padding-top:45px;">Phone Number</p>
+        <div class="login_mobile">
+            <p style="display:flex; justify-content:center;align-items: center;; font-size: 1.5rem;height:100%; width:20px; color:#A1320BD9;">+</p>
+            <input type="number" value="91" style="height:100%; width:60px; display:flex; justify-content:center;align-items: center;; font-size: 1.5rem; border:none; color:#A1320BD9;">
+            <input type="number" style="width:100%; height:100%; border:none;" placeholder="Enter phone number" maxlength="10" required>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+        <button type="button" class="btn cancel" onclick="closeForm()">Close</button>
+    </form>
+    <img class="login_form_image" src="{% static 'image/login_image.svg' %}" alt="Logo" />
+  </div>
+</div>
+<form method="post">
+  {% csrf_token %}
+<div class="contact" style="margin:30px;">
+    <div class="contact_main">
+        <div class="contact_text">
+          <h1 style="padding-left:50px; padding-top:20px;font-size:2.5rem;">Contact us</h1>
+          <p style="padding-left:50px; padding-top:10px;font-size:1.3rem;">Our friendly team would love to hear from you.</p>
+
+          <div class="class_details">
+            <label style="padding-left:10px;">Full Name</label><br>
+            <input type="text" style="height:45px;width:430px;border:1.8px solid #cbd6d6ff;border-radius:8px;margin-top:7px; padding-left:20px;font-size:1.1rem;" placeholder="full name" required />
+          </div>
+          <div class="class_details">
+            <label style="padding-left:10px;">Email</label><br>
+            <input type="Email" style="height:45px;width:430px;border:1.8px solid #cbd6d6ff;border-radius:8px;margin-top:7px; padding-left:20px;font-size:1.1rem;" placeholder="email id" required />
+          </div>
+          <div class="class_details_no">
+            <label style="padding-left:10px; width:430px">Phone number</label><br>
+            <div class="details_mobile2">
+              <p style="display:flex; justify-content:center;align-items: center; font-size: 1.5rem;height:100%; width:20px; color:#A1320BD9;">+</p>
+              <input type="number" value="91" style="height:100%; width:40px; display:flex; justify-content:center;align-items: center;; font-size: 1.5rem; border:none; color:#A1320BD9;" required >
+              <input type="number" style="width:100%; height:100%; border:none; font-size:1.1rem;" placeholder="phone number" maxlength="10" required>
+            </div>
+          </div>
+
+          <div class="class_details2">
+            <label style="padding-left:10px;">Message</label><br>
+            <textarea style="height:120px;width:430px;border:1.8px solid #cbd6d6ff;border-radius:8px;margin-top:7px; padding-left:20px;font-size:1.1rem;"></textarea required>
+          </div>
+          <p style="padding-left:50px; padding-top:20px;font-size:1.1rem;"><input type="checkbox"/>  You agree to our friendly <a href="#">privacy policy</a>.</p>
+
+          <button type="submit" style="margin-left:50px;margin-top:20px;text-align:center; padding-top:5px;font-size:1.1rem;border:none;border-radius:10px; height:40px; width:300px; background-color:#AD591E">Send Message</button>
+
+        </div>
+        <div class="contact_photo" style="background-image: url('{% static "image/contact_motu.svg" %}')">
+        </div>
+    </div>
+</div>
+</form>
+{% block extra_js %}
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const slider = document.getElementById("slider");
+      const dotsContainer = document.getElementById("dots");
+      const slides = document.querySelectorAll(".slide");
+      let currentIndex = 0;
+
+      function updateSlider() {
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateDots();
+      }
+
+      function updateDots() {
+        dotsContainer.innerHTML = "";
+        slides.forEach((_, index) => {
+          const dot = document.createElement("span");
+          dot.classList.add("dot");
+          if (index === currentIndex) dot.classList.add("active");
+          dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateSlider();
+          });
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      document.querySelector(".prev").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlider();
+      });
+
+      document.querySelector(".next").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlider();
+      });
+
+      updateSlider();
+    });
+  </script>
+
+<script src="{% static 'javascript/index.js' %}"></script>
+{% endblock %}
+</body>
+{% endblock %}
+</html>

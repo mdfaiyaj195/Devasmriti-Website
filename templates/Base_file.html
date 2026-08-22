@@ -1,0 +1,301 @@
+{% load static%}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title> Welcome to Devasmriti</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+  <link rel="stylesheet" href="{% static 'css/Profile.css' %}"> 
+  <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+  <link rel="stylesheet" href="{% static 'css/about.css' %}">
+  <link rel="stylesheet" href="{% static 'css/Compaigns.css' %}">
+  <style>
+   /* ===== Admin Login Popup ===== */
+.admin-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  max-width: 800px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+  z-index: 9999;
+  overflow: hidden; /* prevents image overflow */
+}
+
+.admin_login_form_half {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+/* ===== Form Container ===== */
+.form-container {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-container img.admin_form_logo {
+  width: 100px;
+  margin: 0 auto 20px auto;
+}
+
+/* ===== Image Side ===== */
+.admin_login_form_image {
+  flex: 1;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  background-color: #AD591E;
+  font-size: 1.1rem;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+  width: 80%;
+  border-radius: 10px;
+  margin: 30px auto 20px auto;
+  opacity: 0.9;
+  display: block;
+}
+
+.btn3 {
+  background-color: red;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+  width: 80%;
+  border-radius: 10px;
+  margin: 10px auto;
+  opacity: 0.9;
+  display: block;
+}
+
+/* Hover Effects */
+.form-container .btn:hover,
+.form-container .btn2:hover {
+  opacity: 1;
+}
+
+.form-container input[type="email"],
+.form-container input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-container input:focus {
+  border-color: #AD591E;
+  box-shadow: 0px 0px 6px rgba(173, 89, 30, 0.4);
+}
+
+/* ===== Message Styles ===== */
+.messages {
+  margin: 10px 0;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Success = green */
+.alert-success { background: #d4edda; color: #155724; }
+
+/* Error = red */
+.alert-error { background: #f8d7da; color: #721c24; }
+
+/* Warning = yellow */
+.alert-warning { background: #fff3cd; color: #856404; }
+
+/* Info = blue */
+.alert-info { background: #d1ecf1; color: #0c5460; }
+
+
+.alert {
+  position: relative;
+  padding: 12px 40px 12px 16px; /* extra right padding for close icon */
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-btn:hover {
+  color: #555;
+}
+
+  </style>
+</head>
+<body>
+  <navbar>
+  <div style="width:100%;">
+  <!-- Header Section -->
+		<div class="navbar">
+			<img src="{% static 'image/new_logo.png' %}" style="margin-left:10px; height: 80px; width: 200px;" alt="Logo" />
+			<ul>
+				<li><a href="{% url 'index' %}">Home</a></li>
+				<li><a href="{% url 'about' %}">About Us</a></li>
+				<li><a href="{% url 'compaigns' %}">Compaigns</a></li>
+				<li><a href="{% url 'contact' %}">Contact Us</a></li>
+			</ul>
+            <button class="login-btn" onclick="openForm()">Login</button>
+
+		</div>
+  </navbar>
+
+  <!-- for messages show-->
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">
+        <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+
+<!-- user login form -->
+<div class="form-popup" id="myForm">
+  <div class="login_form_half">
+    <form action="{% url 'send_otp' %}" method="POST" class="form-container">
+      {% csrf_token %}
+      <img src="{% static 'image/new_logo.png' %}" style="margin-left:10px; height: 150px; width: 200px;" alt="Logo" />
+      <h1 class="login-title" style="margin-top: 20px;">Login</h1>
+
+      <label class="phone-label" style="margin-top: 20px;">Phone Number</label>
+      <div class="login_mobile">
+        <span class="country-code">+91</span>
+        <input type="tel" name="mobile" pattern="[0-9]{10}" 
+               placeholder="Enter phone number" required>
+      </div>
+
+      <button type="submit" class="btn">Login</button>
+      <button type="button" class="btn2 cancel" onclick="closeForm()">Close</button>
+    </form>
+    <img class="login_form_image" src="{% static 'image/login_image.svg' %}" alt="Login Image" />
+  </div>
+</div>
+
+<!-- Admin Login Form -->
+<div class="admin-popup" id="adminForm">
+  <div class="admin_login_form_half">
+    <form action="{% url 'admin_login' %}" method="POST" class="form-container">
+      {% csrf_token %}
+      <img src="{% static 'image/new_logo.png' %}" style="margin-left:10px; height: 150px; width: 200px;" alt="Logo" />
+      <h1 class="adminlogin-title" style="margin-top: 20px;">Admin Login</h1>
+
+      <label class="admin_email-label">Email Address</label>
+      <input type="email" name="email" placeholder="Enter email" required>
+
+      <label class="admin_pass-label">Password</label>
+      <input type="password" name="password" placeholder="Enter password" required>
+
+      <button type="submit" class="btn">Login</button>
+      <button type="button" class="btn2 cancel" onclick="closeAdminForm()">Close</button>
+    </form>
+    <img class="admin_login_form_image" src="{% static 'image/login_image.svg' %}" alt="Login Image" />
+  </div>
+</div>
+
+
+
+    {% block content %}
+    {% endblock %}
+
+    
+    <div style="width:100%; margin-button:10px; display:flex; justify-content:center; align-item:center; ">
+  <div class="puja">
+  <div class="puja_half">
+    <h1> Before You Go… Feed a Hungry Soul.</h1>
+    <p>Just ₹351 can serve 5 warm meals.</p>
+    <a href="{% url 'index' %}"> <button id="puja_donate">Donate Now</button></a>
+  </div>
+  <div class="puja_half2">
+    <img src="{% static "image/puja_half2.svg" %}" style="height:100%; width100%;">
+  </div>
+ </div>
+</div>
+    <div class="footer_main">
+  <div class="footer_main1">
+    <div class="footer1">
+      <img src="{% static "image/new_logo.png" %}" style="height:100px; width:150px; margin-bottom:10px;">
+      <p>Every offering you make here carries your faith and reaches where it’s truly needed.</p>
+    </div>
+    <div class="footer2">
+      <h2>Information</h2>
+      <a href="{% url 'about' %}" style="text-decoration:none; color:black;"><p>About Us</p></a>
+      <a href="{% url 'contact' %}" style="text-decoration:none; color:black;"><p>Contact Us</p></a>
+      <a href="{% url 'compaigns' %}" style="text-decoration:none; color:black;"><p>Compaigns Us</p></a>
+      <a href="#" style="text-decoration:none; color:black;"><p>FAQ</p></a>
+    </div>
+    <div class="footer3">
+      <h2>Contact Us</h2>
+      <p><i class="fa-solid fa-envelope"></i> support@devasmriti.com</p>
+      <p><i class="fa-solid fa-phone"></i> +91 9697972999</p>
+      <p><i class="fa-solid fa-location-dot"></i> 91 Springboard Business Hub Pvt Ltd, LVS Arcade, Plot No. 71, Jubilee Enclave, Hitec City, Madhapur,Serilingampally, Hyderabad, Telangana, India – 500081</p>
+    </div>
+    <div class="footer4">
+      <a href="https://www.instagram.com/devasmriti/"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://youtube.com/shorts/10F7-ULgK4I?si=OxkkesFy-IzMVD68/@devasmriti"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://www.linkedin.com/company/devasmriti"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://wa.me/919697972999"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://www.facebook.com/devasmriti"><i class="fa-brands fa-square-facebook"></i></a>
+    </div>
+  </div>
+</div>
+<div class="footer_main2">
+    <p style="margin-left:50px;"> © 2025 Amar Guru Mission.</p>
+    <button style="height:20px; width:100px; background-color:blue; text-align:center; margin-left:300px; color:white; border-radius:5px;" onclick="openAdminForm()">Login for owner</button>
+    <p style="margin-left:200px;">Refund / Cancellation </p> <p>Terms & Conditions</p> <p>privacy policy</p>
+    <p></p>
+  </div>
+</div>
+
+<script>
+  // optional JS for smooth fade
+document.querySelectorAll(".close-btn").forEach(btn => {
+  btn.addEventListener("click", function() {
+    const alertBox = this.parentElement;
+    alertBox.classList.add("hide");
+    setTimeout(() => alertBox.remove(), 400); // remove after fade
+  });
+});
+</body>
+</html>

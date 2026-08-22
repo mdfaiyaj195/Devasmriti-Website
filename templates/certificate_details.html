@@ -1,0 +1,200 @@
+{% extends "Basefile_for_login.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Certificate - {{ certificate.certificate_name }}</title>
+</head>
+{% block content %}
+<body>
+  <div class="certificate-container" id="printArea">
+    <h1 class="certificate-title">Certificate of Appreciation</h1>
+    <h2 class="sub-title">Under Section 80G of the Income Tax Act, 1961</h2>
+
+    <div class="certificate-body">
+      <p>This certificate is proudly presented to</p>
+      <span class="highlight">{{ certificate.certificate_name }}</span>
+      <p>for their generous contribution towards</p>
+      <span class="highlight">{{ certificate.certificate_cause }}</span>
+      <p>Your noble donation is acknowledged and qualifies for Tax Exemption.</p>
+    </div>
+
+    <div class="info">
+      <p><strong>Email:</strong> {{ certificate.certificate_email }}</p>
+      <p><strong>PAN:</strong> {{ certificate.certificate_pan }}</p>
+      <p><strong>Address:</strong> {{ certificate.certificate_address }}</p>
+      <p><strong>Date:</strong> {{ certificate.date|date:"d M Y" }}</p>
+    </div>
+
+    <div class="footer">
+      <div class="sign">
+        <span></span>
+        Authorized Signatory
+      </div>
+      <div class="sign">
+        <span></span>
+        Trust Seal
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <button class="print-btn" onclick="printCertificate()">🖨 Print Certificate</button>
+  </div>
+{% block extra_css %}
+  <style>
+    body {
+      font-family: 'Times New Roman', serif;
+      background: #fdfdfd;
+      margin: 40px;
+    }
+
+    .certificate-container {
+      width: 800px;
+      height: 700px;
+      margin: auto;
+      padding: 40px;
+      background: #fff;
+      border: 12px solid #AD591E;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+      text-align: center;
+    }
+
+    .certificate-container::before {
+      content: "";
+      position: absolute;
+      top: 25px;
+      left: 25px;
+      right: 25px;
+      bottom: 25px;
+      border: 5px solid #d4a373;
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    h1.certificate-title {
+      font-size: 42px;
+      color: #AD591E;
+      margin-top: 40px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2.sub-title {
+      font-size: 22px;
+      color: #444;
+      margin-top: 10px;
+      font-weight: normal;
+    }
+
+    .certificate-body {
+      margin-top: 50px;
+      font-size: 18px;
+      color: #333;
+      line-height: 1.8;
+    }
+
+    .highlight {
+      font-size: 24px;
+      font-weight: bold;
+      color: #000;
+      display: block;
+      margin: 15px 0;
+    }
+
+    .info {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 40px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .footer .sign {
+      text-align: center;
+    }
+
+    .footer .sign span {
+      display: block;
+      margin-top: 5px;
+      border-top: 1.5px solid #000;
+      width: 200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .print-btn {
+      margin-top: 40px;
+      background: #AD591E;
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .print-btn:hover {
+      background: #8e4517;
+    }
+  </style>
+  {% endblock %}
+{% block extra_js %}
+  <script>
+    function printCertificate() {
+  var content = document.getElementById('printArea').outerHTML;
+  var printWindow = window.open('', '', 'height=800,width=1000');
+  printWindow.document.write(`
+    <html>
+      <head>
+        <title>Certificate</title>
+        <style>
+          body { font-family: 'Times New Roman', serif; margin: 40px; }
+          .certificate-container {
+            width: 800px; height: 700px;
+            margin: auto; padding: 40px;
+            background: #fff;
+            border: 12px solid #AD591E;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+          }
+          .certificate-container::before {
+            content: ""; position: absolute;
+            top: 25px; left: 25px; right: 25px; bottom: 25px;
+            border: 5px solid #d4a373;
+            border-radius: 15px;
+          }
+          h1.certificate-title { font-size: 42px; color: #AD591E; margin-top: 40px; }
+          h2.sub-title { font-size: 22px; color: #444; margin-top: 10px; font-weight: normal; }
+          .certificate-body { margin-top: 50px; font-size: 18px; line-height: 1.8; }
+          .highlight { font-size: 24px; font-weight: bold; margin: 15px 0; }
+          .info { margin-top: 30px; font-size: 16px; color: #555; }
+          .footer { position: absolute; bottom: 40px; width: 100%; display: flex; justify-content: space-around; }
+          .footer .sign span { display: block; margin-top: 5px; border-top: 1.5px solid #000; width: 200px; margin-left: auto; margin-right: auto; }
+        </style>
+      </head>
+      <body>${content}</body>
+    </html>
+  `);
+  printWindow.document.close();
+  printWindow.print();
+}
+
+  </script>
+  {% endblock %}
+</body>
+{% endblock %}
+</html>

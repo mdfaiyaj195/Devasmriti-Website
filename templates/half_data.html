@@ -1,0 +1,73 @@
+{% extends "Profile.html" %}
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/vyapar.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  <style>
+  </style>
+</head>
+{% block content %}
+<body>
+    {% if Data %}
+   <div class="main-content">
+    <div class="profile-header">
+      <h2>PROFILE SETTING</h2>
+    </div>
+
+    {% comment %} <div class="profile-box">
+      <div class="profile-pic-section">
+          {% if Data.profile_image %}
+          <img style="height:100px; width:100px;" src="{{ Data.profile_image }}" alt="Profile Image">
+          {% else %}
+          <img style="height:100px; width:100px;" src="{% static 'image/Faiyaj.jpg' %}" alt="Default Image">
+          {% endif %}
+        <strong>Profile</strong>
+
+      </div> {% endcomment %}
+      <div class="profile-pic-section">
+        {% if Data.profile_image %}
+          <img style="height:100px; width:110px; border-radius:50%;" src="{% static "image/" %}{{ Data.profile_image }}" alt="Profile Image">
+          {% else %}
+          <img style="height:100px; width:110px; border-radius:50%;" src="{% static 'image/Faiyaj.jpg' %}" alt="Default Image">
+          {% endif %}
+      </div>
+
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Full Name</label>
+          <p>{{Data.profile_name}} </p>
+        </div>
+        <div style="flex:1;">
+          <label>Email</label>
+          <p>{{Data.profile_email}} </p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Phone Number</label>
+          <div class="phone-group">
+            <input type="text" value="+91" readonly>
+            <input type="number" value="9122087177">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div style="flex:1;">
+          <label>Gotra</label>
+          <p>{{Data.profile_gotra}} </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+ {% endif %}
+</body>
+{% endblock %}
+</html>

@@ -1,0 +1,324 @@
+{% extends "Base_file.html" %}
+{% load static%}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title> Welcome to Devasmriti</title>
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+<link rel="stylesheet" href="{% static 'css/header.css' %}">
+<link rel="stylesheet" href="{% static 'css/footer.css' %}">
+{% endblock %}
+</head>
+{% block content %}
+<body>
+    <!-- Content Section -->
+<main>
+<div class="slideshow-container">
+
+<div class="mySlides fade">
+  <img src="{% static 'image/gd.svg' %}" style="width:100%">
+</div>
+
+<div class="mySlides fade">
+  <img src="{% static 'image/tc.svg' %}" style="width:100%">
+</div>
+
+<div class="mySlides fade">
+  <img src="{% static 'image/gd.svg' %}" style="width:100%">
+</div>
+
+<div class="mySlides fade">
+  <img src="{% static 'image/tc.svg' %}" style="width:100%">
+</div>
+</div>
+<br>
+
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span> 
+  <span class="dot" onclick="currentSlide(2)"></span> 
+  <span class="dot" onclick="currentSlide(3)"></span> 
+</div> 
+<div class="campaign-container">
+  <div class="campaign-scroll" id="campaignScroll">
+    {% for value in items %}
+    <div class="campaign-card">
+      {% if value.image %}
+         <img src="{{ value.image.url }}" alt="{{ value.name }}">
+      {% else %}
+        <img src="{% static 'image/image_slide2.webp' %}" alt="Feed Sadhus">
+      {% endif %}
+      <div class="item-info-index">
+        <p>{{ value.name }}</p>
+      </div>
+      <div class="donate_all">
+        <div class="donate_location">
+          <p><i class="fa-solid fa-location-dot" style="margin-left:10px;"></i></p> 
+          <p style="margin-left:10px;">{{ value.location }}</p>
+        </div>
+        <div class="donate_date">
+          <p><i class="fa-solid fa-calendar" style="margin-left:10px;"></i></p> 
+          <p style="margin-left:10px;">{{ value.date|date:"jS M, Y - l" }}</p>
+        </div>
+        <div class="donate_shere">
+          <a href="javascript:void(0)" 
+          onclick="shareItem('{{ value.name }}', '{{ value.location }}', '{{ value.date|date:"jS M, Y - l" }}', '{% if value.image %}{{ value.image.url }}{% else %}{% static 'image/image_slide2.webp' %}{% endif %}')"
+          class="shere1">
+            <p>Share</p> <i class="fa-solid fa-share-nodes" style="margin-left:10px"></i>
+          </a>
+          {% comment %} {% url 'Donate' value.id %} {% endcomment %}
+          <a href="{% url 'Donate' value.id %}" class="donate">
+            <p>Donate</p><i class="fa-solid fa-arrow-right" style="margin-left:10px"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="scroll-buttons">
+    <button onclick="scrollLeft()">&#8592;</button>
+    <button onclick="scrollRight()">&#8594;</button>
+  </div>
+</div>
+
+<div class="donation_score">
+  <div class="donate_temples">
+    <div class="donation_image">
+      <img src="{% static 'image/moti_girls.svg' %}" id="moti" alt="Moti Girls">
+    </div>
+
+    <div class="donation_raised1">
+      <div class="donation_raised2">
+        <h2 style="font-size:1.5rem;">₹2 Crore+</h2>
+        <p style="color: #AD591E;">Donation Raised</p>
+      </div>
+    </div>
+
+    <div class="donation_raised1">
+      <div class="donation_raised2">
+        <h2 style="font-size:1.5rem;">12+</h2>
+        <p style="color: #AD591E;">Temples Restore</p>
+      </div>
+    </div>
+
+    <div class="donation_raised1">
+      <div class="donation_raised2">
+        <h2 style="font-size:1.5rem;">2,00,000+</h2>
+        <p style="color: #AD591E;">Meals Served</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="works">
+  <div class="How_work">
+    <h1 style="margin-left:550px;">How It Works</h1>
+    <div id="know" style="margin-left:400px;"> <a href="#" style="text-decoration:none;color: #AD591E;"><p>Know</p></a></div>
+  </div>
+  <div class="works_container">
+    <div class="works_step1">
+        <img src="{% static 'image/works1.svg' %}" alt="step1">
+        <h3>step 1</h3>
+        <p>Choose a <br>Cause</p>
+    </div>
+    <div class="works_step1">
+        <img src="{% static 'image/works2.svg' %}" alt="step1">
+        <h3>step 2</h3>
+        <p>Select Donation<br>Amount</p>
+    </div>
+    <div class="works_step1">
+        <img src="{% static 'image/works3.svg' %}" alt="step1">
+        <h3>step 3</h3>
+        <p>Contribute Securely<br>Online</p>
+    </div>
+    <div class="works_step1">
+        <img src="{% static 'image/works4.svg' %}" alt="step1">
+        <h3>step 4</h3>
+        <p>Receive Blessings & Donation Receipt</p>
+    </div>
+  </div>
+</div>
+
+<div class="woman_donate">
+  <div class="woman_image" style="background-image : url('{% static "image/woman.svg" %}')"> </div>
+
+  <div style="width:100%; display:flex; justify-content:center; align-items:center; ">
+    <div class="woman_layer">
+    <div class="layer1">
+      <img src="{% static "image/layer_1.svg" %}">
+      <p> <h2> 100% </h2>Transparent Utilization</p>
+    </div>
+    <div class="layer1">
+      <img src="{% static "image/layer_2.svg" %}">
+      <p> Rooted in Dharma.Preserving Bharat’s<br>Heritage</p>
+    </div>
+    <div class="layer1">
+      <img src="{% static "image/layer_3.svg" %}">
+      <p> Certified & Verified NGO Partnerships</p>
+    </div>
+    <div class="layer1">
+      <img src="{% static "image/layer_4.svg" %}">
+      <p> Real-Time Updates on Your Donation<br> Helps</p>
+    </div>
+  </div>
+  </div>
+  </div>
+</div>
+<div class="nice_bg" style="background-image : url('{% static "image/nice_bg.svg" %}')"></div>
+
+{% comment %} dkjishdiuc {% endcomment %}
+
+<section class="testimonial-section">
+    <h2>What Our Customers Say</h2>
+    <div class="slider-container">
+      <button class="nav prev">&#8592;</button>
+      <div class="slider" id="slider">
+        <div class="slide">
+          <p>Long time I wanted to give Gau Dhaan... Thank you Devasmriti.</p>
+          <strong>Sudha</strong><br><span>Teacher</span>
+        </div>
+        <div class="slide">
+          <p>I don’t know English much... bless you</p>
+          <strong>Venu Gopal</strong><br><span>Hardware Shop</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+        <div class="slide">
+          <p>We cannot go to every temple... good job</p>
+          <strong>Meena Iyer</strong><br><span>Software Engineer</span>
+        </div>
+      <button class="nav next">&#8594;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  {% comment %} 2nd foter div scroll {% endcomment %}
+
+  <div class="faq-container">
+  <h2>Frequently asked questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      What is Devasmriti?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Devasmriti is a platform where you can give daanam (donation) for spiritual causes like temple construction, Veda Patashalas, Gau Seva, and Annadanam.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      How do I know the causes are genuine?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      All campaigns on Devasmriti are verified. We work only with trusted temples and organisations doing real dharmic work.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Will I receive updates or photos after donating?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Yes. You’ll receive WhatsApp or email updates with photos, or videos, depending on the campaign. You will always know how your offering is used.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Why should I trust Devasmriti?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Devasmriti has enabled thousands of devotees to support spiritual causes across Bharat. Our campaigns are transparent, our updates are real, and our intent is sacred - to uphold Dharma with your support.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Are donations made on Devasmriti tax exempted?
+      <span class="plus-icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Yes, donations on Devasmriti are eligible for 80G tax exemption. To download your 80G certificate, go to the Profile section, click on ‘80G Certificate’, and download it directly from there.
+    </div>
+  </div>
+</div>
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const slider = document.getElementById("slider");
+      const dotsContainer = document.getElementById("dots");
+      const slides = document.querySelectorAll(".slide");
+      let currentIndex = 0;
+
+      function updateSlider() {
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateDots();
+      }
+
+      function updateDots() {
+        dotsContainer.innerHTML = "";
+        slides.forEach((_, index) => {
+          const dot = document.createElement("span");
+          dot.classList.add("dot");
+          if (index === currentIndex) dot.classList.add("active");
+          dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateSlider();
+          });
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      document.querySelector(".prev").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlider();
+      });
+
+      document.querySelector(".next").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlider();
+      });
+
+      updateSlider();
+    });
+
+    function shareItem(name, location, date, imageUrl) {
+    const data = `${name}\n Location: ${location}\n Date: ${date}`;
+    if (navigator.share) {
+      navigator.share({ title: name, data: data, url: imageUrl })
+      .catch(err => console.log("Share failed:", err));
+    }
+    else {
+      const fallback = `${data}\n ${imageUrl ||  ''}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fallback).then(() => alert('Details copied to clipboard.'));
+      } else {
+        alert(' sharing not supported - details: \n' + fallback);
+      }
+    }
+  }
+  </script>
+
+<script src="{% static 'javascript/index.js' %}"></script>
+{% endblock %}
+</body>
+{% endblock %}
+</html>
